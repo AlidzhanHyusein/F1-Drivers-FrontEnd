@@ -1,0 +1,136 @@
+/* Container */
+body {
+  background-color: #000000;
+}
+.top-three-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+  padding: 20px;
+
+  /* Pure black background */
+  background: #000000;
+}
+
+/* Podium layout */
+.card-1 {
+  transform: translateY(-30px);
+}
+
+/* Neon hologram card */
+.card {
+  width: 380px;
+  padding: 30px;
+  border-radius: 22px;
+  color: white;
+  font-family: "Poppins", sans-serif;
+
+  /* Glass effect */
+  background: rgba(20, 20, 30, 0.55);
+  backdrop-filter: blur(14px);
+
+  /* Neon border */
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.25), 0 0 40px rgba(0, 255, 255, 0.15);
+
+  /* Animation */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeIn 0.8s ease forwards;
+  opacity: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover effect */
+.card:hover {
+  transform: translateY(-18px);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.45), 0 0 60px rgba(0, 255, 255, 0.25);
+}
+
+/* Animated neon border glow */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 2px;
+  background: linear-gradient(120deg, #00eaff, #ff00ff, #7b2fff, #00eaff);
+  background-size: 300% 300%;
+  animation: neonFlow 6s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@keyframes neonFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Driver image */
+.driver-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 16px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Futuristic text */
+h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+h3 {
+  margin-bottom: 18px;
+  font-size: 1.45rem;
+  font-weight: 600;
+  text-shadow: 0 0 6px rgba(255, 0, 255, 0.5);
+}
+
+p {
+  font-size: 1.15rem;
+  margin: 6px 0;
+  opacity: 0.9;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 900px) {
+  .card {
+    width: 90%;
+  }
+  .card-1 {
+    transform: translateY(0);
+  }
+  .top-three-container {
+    gap: 20px;
+  }
+}
