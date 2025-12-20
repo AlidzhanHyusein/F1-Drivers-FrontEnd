@@ -29,7 +29,6 @@ export default function Login() {
       const data = await res.text();
 
       if (res.status === 200) {
-        // Redirect to TopThree page
         navigate("/home");
       } else {
         setMessage(data || "Invalid username or password");
