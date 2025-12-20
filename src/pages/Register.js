@@ -27,12 +27,12 @@ export default function Register() {
         body: JSON.stringify(form),
       });
 
-      const data = await res.text(); // get backend message
+      const data = await res.text();
 
       if (res.status === 201) {
         window.location.href = "/";
       } else {
-        setMessage(data); // show backend error
+        setMessage(data);
       }
     } catch (err) {
       setMessage("Server error");
