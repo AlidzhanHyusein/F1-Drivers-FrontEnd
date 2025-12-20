@@ -4,7 +4,6 @@ import "./TopThree.css";
 export default function TopThree() {
   const [drivers, setDrivers] = useState([]);
 
-  // Map driver full names to image paths
   const driverImages = {
     "Max Verstappen": "/images/verstappen.jpg",
     "Oscar Piastri": "/images/piastri.jpg",
